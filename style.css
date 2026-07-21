@@ -1,0 +1,736 @@
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=EB+Garamond:ital,wght@1,400..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=EB+Garamond:ital,wght@1,400..800&family=Manrope:wght@200..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap');
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    width: 100%;
+    color: #1F2326;
+    background-color: #FAF8F3;
+}
+
+/*L'entete*/
+
+header{
+    width: 100%;
+    background: #FAF8F3;
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+header h1{
+    font-family: Cormorant Garamond;
+    font-size: 30px;
+    text-align: center;
+    
+}
+
+header h1 span{
+    color: #d76141;
+    font-family: Cormorant Garamond ;
+    font-style: italic;
+}
+
+.navbar{
+    position: relative;
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+    margin: auto;
+    align-items: center;
+}
+
+.navbar .menu{
+    width: 55%;
+    display: flex;
+    gap: 50px;
+    text-align: center;
+    align-items: center;
+    height: 70px;
+    font-size: 14px;
+}
+
+.menu ul{
+    display: flex;
+    gap: 50px;
+}
+
+.menu ul li{
+    list-style: none;
+}
+
+.menu ul li a::after{
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    left: 0;
+    bottom: -5px;
+    background: #d76141;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.menu ul li a:hover::after{
+    transform: scaleX(1);
+}
+
+.menu ul li a{
+    text-decoration: none;
+    color: #1F2326;
+    position: relative;
+    font-size: 14px;
+    font-family: manrope;
+    font-weight: 700;
+}
+
+.menu p{
+    width: 18%;
+    background-color: #d55f38;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    transition: all .3s;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse{
+    0%{transform: scale(0.9);}
+    50%{transform: scale(1);}
+    100%{transform: scale(0.9);}
+}
+
+.menu p:hover{
+    background: #924025;
+}
+
+.menu p a{
+    text-decoration: none;
+    color: #fff;
+    font-family: manrope;
+    font-weight: 500;
+}
+
+/*Section hero*/
+#hero{
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+}
+
+#hero .accueil{
+    width: 95%;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 50px;
+    margin-bottom: 70px;
+    border: none;
+}
+
+.accueil .description p:first-child{
+    color: #d76141;
+    font-family: manrope;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 35px;
+}
+
+.accueil .description .des{
+    width: 400px;
+    color: #686860;
+    font-family: manrope;
+    margin-bottom: 30px;
+    font-weight: 500;
+}
+
+.description h1{
+    font-size: 65px;
+    font-family: 'Playfair Display';
+    font-weight: 200;
+    width: 450px;
+    color: #0F0F0D;
+    margin-bottom: 20px;
+}
+
+.description h1 span{
+    color: #d55f38;
+    font-style: italic;
+}
+
+.description .btn1{
+    background-color: #d55f38;
+    border: none;
+    height: 45px;
+    width: 55%;
+    border-radius: 4px;
+    transition: all .5s;
+}
+
+.btn1 a{
+    text-decoration: none;
+    color: #fff;
+    font-family: manrope;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.description .btn1:hover{
+    transform: translateY(-10px);
+    box-shadow: 0 4px 7px #d55f38;
+}
+
+.description .btn2{
+    border: none;
+    background-color: transparent;
+    border-bottom: 1px solid #0F0F0D;
+    margin-left: 20px;
+    transition: all .3s;
+}
+
+.description .btn2:hover{
+    color: #d55f38;
+    border-bottom: 1px solid #d55f38;
+}
+
+.btn2 a{
+    text-decoration: none;
+    color: #0F0F0D;
+    font-family: manrope;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.btn2 a:hover{
+    color: #d55f38;
+}
+
+.static{
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+.static span{
+    font-size: 29px;
+    font-family: Playfair Display;
+    position: relative;
+    color: #0F0F0D;
+}
+
+.static span::after{
+    content: '';
+    position: absolute;
+    font-family: manrope;
+    font-weight: 400;
+    bottom: 0px;
+    font-size: 12px;
+    color: #0F0F0D;
+    left: 0;
+    bottom: -10px;
+}
+
+.static .nbr-article::after{
+    content: 'REFERENCES';
+}
+
+.static .nbr-person::after{
+    content: 'ARTISANTS';
+}
+
+.static .nbr-fait::after{
+    content: 'FAIT MAIN';
+}
+
+/*Section Produits*/
+html{
+    scroll-behavior: smooth;
+}
+#produit{
+    width: 100%;
+    position: relative;
+    scroll-margin-top: 80px;
+}
+
+.A{
+    width: 90%;
+    margin: auto;
+    border: none;
+
+}
+
+.A p{
+    color: #d76141;
+    font-family: manrope;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.A h1{
+    font-family: Cormorant Garamond;
+    display: flex;
+    justify-content: space-between;
+    font-size: 44px;
+    margin-bottom: 30px;
+}
+
+.A h1 a{
+    text-decoration: none;
+    font-size: 16px;
+    color: #0F0F0D;
+    border-bottom: 1px solid #0F0F0D;
+}
+
+.A .tof1{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.A .tof2{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    justify-content: space-between;
+    margin-top: 30px;
+    margin-bottom: 90px;
+}
+
+.article{
+    position: relative;
+    background: hsl(0, 0%, 100%);
+    border-radius: 5px;
+    overflow: hidden;
+    border: 0.2px solid #6868603e;
+    transition: all .3s;
+}
+
+.article:hover{
+    box-shadow: 0 4px 7px #6868603e;
+}   
+
+.article img{
+    transition: all .3s;
+}
+
+.article img:hover{
+    transform: scale(1.05);
+}
+
+.article h2{
+    font-family: playfair Display;
+    font-size: 20px;
+    margin: 10px 0 10px 10px;
+}
+
+.article h4{
+    font-family: manrope;
+    font-size: 14px;
+    margin: 10px 10px 10px 10px;
+    color: #686860;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.article h4 span{
+    color: #d76141;
+    font-family: cormorant garamond;
+    font-weight: 700;
+    font-size: 24px;
+}
+
+aside{
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+}
+
+/*section best articles*/
+
+#best-seller{
+    position: relative;
+    width: 100%;
+    background-color: #1A1A18;
+    scroll-margin-top: 80px;
+}
+
+#best-seller .B{
+    position: relative;
+    width: 90%;
+    margin: auto;
+    border: none;
+}
+
+.B .best{
+    text-align: center;
+    color: #fff;
+    width: 45%;
+    margin: auto;
+    padding-top: 30px;
+}
+
+.best p{
+    color: #d76141;
+    font-family: manrope;
+    font-weight: 0;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.best h1{
+    font-family: Cormorant Garamond;
+    font-size: 54px;
+    margin-bottom: 10px;
+}
+
+.best span{
+    color: #686860;
+    font-family: manrope;
+    font-weight: 400;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.best-article{
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    justify-content: space-between;
+    margin-top: 30px;
+    margin-bottom: 90px;
+}
+
+.article1{
+    position: relative;
+    background: #262620;
+    border-radius: 5px;
+    overflow: hidden;
+    border: 0.2px solid #6868603e;
+    transition: all .3s;
+    height: 475px;
+}
+
+.article1:hover{
+    box-shadow: 0 4px 7px #6868603e;
+}
+
+.article1 img{
+    height: 300px;
+    transition: all .3s;
+}
+
+.article1 img:hover{
+    transform: scale(1.05);
+}
+
+.article1 aside{
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+    position: relative;
+}
+
+.article1 aside span{
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #c76a19;
+    color: #fff;
+    padding: 10px 10px;
+    font-family: manrope;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 4px;
+}
+
+.article1 h2{
+    font-family: Playfair Display;
+    color: #fff;
+    margin: 20px;
+}
+
+.article1 h4{
+    color: #686860;
+    font-size: 9px;
+    margin-bottom: 20px;
+    margin-left: 20px;
+}
+
+.article1 h3{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 20px;
+}
+
+.article1 h3 span{
+    font-family: Cormorant Garamond;
+    color: #d55f38;
+}
+
+.article1 h3 button{
+    width: 85px;
+    height: 30px;
+    border: 0.5px solid #6868603e;
+    background: transparent;
+    color: #fff;
+    font-family: manrope;
+    font-weight: 600;
+    font-size: 12px;
+    transition: all .3s;
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+.article1 h3 button:hover{
+    background: #cb542d;
+}
+
+/*Section contact*/
+#contact{
+    width: 100%;
+    background-color: #0F0F0D;
+    color: #fff;
+    padding: 65px 0;
+    scroll-margin-top: 80px;
+}
+
+#contact .container{
+    width: 90%;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    border: none;
+}
+
+/*1*/
+.container .links{
+    width: 20%;
+}
+
+.links h3{
+    font-size: 34px;
+    margin-bottom: 15px;
+    font-family: Cormorant Garamond;
+}
+
+.links h3 span{
+    color: #d76141;
+    font-style: italic;
+}
+
+.links p{
+    color: #686860;
+    margin-bottom: 35px;
+    font-family: manrope;
+    font-size: 14px;
+}
+
+.links nav span a{
+    text-decoration: none;
+    color: #686860;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: manrope;
+    transition: all .3s;
+}
+
+.links nav span a:hover{
+    color: #d76141;
+}
+
+/*2*/
+.navigation h4{
+    color: #686860;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: manrope;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.navigation ul li{
+    list-style: none;
+    color: #686860;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: manrope;
+    margin-bottom: 10px;
+    transition: all .3s;
+    cursor: pointer;
+}
+
+.navigation ul li:hover{
+    color: #fff;
+}
+
+/*3*/
+.info h4{
+    color: #686860;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: manrope;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.info p{
+    color: #686860;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: manrope;
+    margin-bottom: 10px;
+}
+
+.info span{
+    transition: all .3s;
+    cursor: pointer;
+}
+
+.info span:hover{
+    color: #fff;
+}
+
+/*4*/
+.join h4{
+    color: #686860;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: manrope;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.join label{
+    color: #686860;
+    margin-bottom: 10px;
+    font-family: manrope;
+    font-size: 12px;
+}
+
+#mail{
+    height: 40px;
+    padding-left: 5px;
+    border: 1px solid #faf8f368;
+    background-color: #21211ec5;
+    border-radius: 4px;
+}
+
+#submit{
+    height: 40px;
+    padding-left: 5px;
+    background-color: #d55f38;
+    border-radius: 4px;
+    border: 0;
+    width: 90%;
+    color: #fff;
+    font-family: manrope;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+
+/*La partie footer*/
+footer{
+    width: 100%;
+    background: #0F0F0D;
+    border: none;
+    padding: 10px;
+}
+
+footer .pied-page{
+    width: 90%;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+    border-top: 1px solid #262620;
+    color: #686860;
+}
+
+.pied-page p a{
+    text-decoration: none;
+    color: #686860;
+}
+
+/*L'écran en de sous de 768px*/
+@media (max-width: 768px) {
+    .navbar .menu{
+        width: 100%;
+        flex-direction: flex;
+        gap: 20px;
+        justify-content: flex-end;
+    }
+
+    .menu ul{
+        flex-direction: flex;
+        gap: 15px;
+    }
+
+    .menu ul li a{
+        font-size: 12px;
+    }
+
+    #hero .accueil{
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .description h1{
+        font-size: 40px;
+    }
+
+    .A h1{
+        font-size: 30px;
+    }
+
+    #best-seller .B{
+        width: 100%;
+    }
+
+    .best-article{
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .container{
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    #contact .container{
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+    }
+
+    .container .links{
+        width: 55%;
+    }
+
+    .artice1 .tof1, .artice1 .tof2{
+        display: grid;
+        grid-template-columns: repeat(2,1fr);
+    }
+}
