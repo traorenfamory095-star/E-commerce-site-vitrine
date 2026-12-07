@@ -12,7 +12,16 @@
     <header>
         <nav class="navbar">
             <h1>L'atelier <span>Kivu</span></h1>
-            <nav class="menu">
+
+            <!-- AJOUT : bouton burger, visible uniquement sur mobile/tablette via le CSS -->
+            <!-- aria-expanded/aria-controls servent à l'accessibilité (lecteurs d'écran) -->
+            <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-mobile">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="menu" id="menu-mobile">
                 <ul>
                     <li><a href="#hero">ACCUEIL</a></li>
                     <li><a href="#produit">PRODUITS</a></li>
@@ -21,6 +30,9 @@
                 </ul>
                 <p><a href="#hero">Boutique</a></p>
             </nav>
+
+            <!-- AJOUT : overlay sombre affiché derrière le menu mobile quand il est ouvert -->
+            <div class="overlay" id="overlay"></div>
         </nav>
     </header>
 
@@ -178,5 +190,8 @@
             <p><a href="#hero">Mentions légales&emsp; CGV&emsp; Confidentialité</a></p>
         </div>
     </footer>
+
+    <!-- AJOUT : script qui gère l'ouverture/fermeture du menu burger -->
+    <script src="script.js"></script>
 </body>
 </html>
