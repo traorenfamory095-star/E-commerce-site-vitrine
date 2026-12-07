@@ -1,19 +1,8 @@
-require('dotenv').config()
-const { Pool } = require('pg')
-
-const pool = new Pool({
-    host: process.env.DB_HOST,
-    port: process.env.DB_PORT,
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME
-})
+const pool = require('./db')
 
 async function test() {
-    const resultat = await pool.query('SELECT nom FROM produits')
-    resultat.rows.forEach(produit => {
-        console.log(produit.nom)
-    });
+  const { rows } = await pool.query('SELECT nom FROM produits')
+  rows.forEach(p => console.log(p.nom))
 }
 
-test().catch(console.error)
+test().catch(console.error).finally(() => pool.end())
