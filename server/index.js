@@ -1,6 +1,7 @@
 const express = require('express')
 const pool = require('./db')
 const cors = require('cors')
+const e = require('express')
 
 const app = express()
 
@@ -60,6 +61,29 @@ app.get('/api/produits/:id', async (req, res) => {
         if (rows.length === 0) return res.status(404).json({ erreur: 'Produit introuvable' })
         res.json(rows[0])
     } catch (err) {
+        console.error(err)
+        res.status(500).json({ erreur: 'Erreur serveur' })
+    }
+})
+
+app.post('/api/contact', async (req, res) => {
+    try {
+        const {nom, email, message} = req.body || {};
+        if(
+            typeof nom !== 'string' || !nom.trim()  ||
+            typeof email !== 'string' || !email.trim() ||
+            typeof message !== 'string' || !message.trim()
+        ) {
+            return res.status(400).json({ message: 'le nom, email et message sont obligatoires' });
+        }
+
+        if(!email.includes('@')){
+            return res.status(400).json({message: 'L\'email doit contenir un @'})
+        }
+
+        await pool.query('INSERT INTO messages_contact (nom, email, message) VALUES ($1, $2, $3)',[nom.trim(),email.trim(),message.trim()])
+        res.status(201).json({message: 'message envoyé avec succès'})
+    } catch(err) {
         console.error(err)
         res.status(500).json({ erreur: 'Erreur serveur' })
     }
